@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark" data-theme="nebula">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KO WORD SEARCH 2026 — Word Search Arena</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#6366f1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <button class="brand-btn" id="btnHomeLogo" title="Return to Home">
+      <span class="brand-icon">✦</span>
+      <span class="brand-text">WORD SEARCH <strong>KO</strong></span>
+      <span class="badge-2026">2026</span>
+    </button>
+
+    <div class="topbar-actions">
+      <div class="pill-stat" title="Total Career Score">
+        <span>🏆</span>
+        <span id="headerTotalScore">0</span>
+      </div>
+      <div class="pill-stat" title="Daily Streak">
+        <span>🔥</span>
+        <span id="headerStreak">0d</span>
+      </div>
+      <button class="icon-btn" id="btnSoundToggle" title="Toggle Sound Effects" aria-label="Toggle Sound">🔊</button>
+      <button class="icon-btn" id="btnModeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle Theme Mode">☀️</button>
+      <button class="icon-btn" id="btnOpenSettings" title="Settings & Themes" aria-label="Open Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- 1. HOME SCREEN -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-card glass">
+        <div class="hero-badge">NEXT-GEN PUZZLE ENGINE</div>
+        <h1 class="hero-title">Find Hidden Words.<br /><span>Master Every Grid.</span></h1>
+        <p class="hero-subtitle">
+          Drag across letters horizontally, vertically, or diagonally—forwards and backwards—across 10 curated categories and 4 intense grid sizes.
+        </p>
+
+        <div class="hero-cta-group">
+          <button class="btn btn-primary btn-lg" id="btnStartPlay">
+            <span>▶</span> Play Classic Mode
+          </button>
+          <button class="btn btn-accent btn-lg" id="btnDailyChallenge">
+            <span>📅</span> Daily Challenge <span class="daily-tag" id="dailyStatusBadge">NEW</span>
+          </button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-value" id="statGamesWon">0</span>
+            <span class="stat-label">Games Won</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statWordsFound">0</span>
+            <span class="stat-label">Words Found</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statBestScore">0</span>
+            <span class="stat-label">Best Score</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statDailyCompleted">0</span>
+            <span class="stat-label">Daily Wins</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- High Scores Leaderboard Card -->
+      <div class="leaderboard-card glass">
+        <div class="card-header">
+          <h2>🏅 Local High Scores</h2>
+          <span class="muted-text">Top 5 Runs</span>
+        </div>
+        <div id="highScoresList" class="high-scores-list">
+          <p class="empty-msg">No matches completed yet. Start your first grid!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CATEGORY SELECTION SCREEN -->
+    <section id="screen-category" class="screen">
+      <div class="screen-header">
+        <button class="btn btn-ghost" data-nav="screen-home">← Back</button>
+        <div>
+          <h2>Choose a Category</h2>
+          <p class="muted-text">Select a topic to generate your word puzzle</p>
+        </div>
+      </div>
+      <div id="categoryGrid" class="category-grid"></div>
+    </section>
+
+    <!-- 3. DIFFICULTY SELECTION SCREEN -->
+    <section id="screen-difficulty" class="screen">
+      <div class="screen-header">
+        <button class="btn btn-ghost" data-nav="screen-category">← Categories</button>
+        <div>
+          <h2>Select Difficulty</h2>
+          <p class="muted-text">Category: <strong id="selectedCategoryLabel">Animals</strong></p>
+        </div>
+      </div>
+
+      <div class="difficulty-grid">
+        <button class="diff-card glass" data-diff="easy">
+          <div class="diff-top">
+            <span class="diff-badge easy">EASY</span>
+            <span class="diff-grid-size">8 × 8 Grid</span>
+          </div>
+          <h3>Casual Explorer</h3>
+          <p>6 hidden words • Horizontal & vertical • 3:00 timer</p>
+          <div class="diff-footer">1.0× Score Multiplier →</div>
+        </button>
+
+        <button class="diff-card glass" data-diff="medium">
+          <div class="diff-top">
+            <span class="diff-badge medium">MEDIUM</span>
+            <span class="diff-grid-size">10 × 10 Grid</span>
+          </div>
+          <h3>Tactical Seeker</h3>
+          <p>8 hidden words • Includes diagonals • 4:00 timer</p>
+          <div class="diff-footer">1.5× Score Multiplier →</div>
+        </button>
+
+        <button class="diff-card glass" data-diff="hard">
+          <div class="diff-top">
+            <span class="diff-badge hard">HARD</span>
+            <span class="diff-grid-size">12 × 12 Grid</span>
+          </div>
+          <h3>Grid Master</h3>
+          <p>10 hidden words • Forwards & backwards • 5:00 timer</p>
+          <div class="diff-footer">2.0× Score Multiplier →</div>
+        </button>
+
+        <button class="diff-card glass" data-diff="expert">
+          <div class="diff-top">
+            <span class="diff-badge expert">EXPERT</span>
+            <span class="diff-grid-size">15 × 15 Grid</span>
+          </div>
+          <h3>Grand Lexicon</h3>
+          <p>14 hidden words • All 8 directions • 6:30 timer</p>
+          <div class="diff-footer">3.0× Score Multiplier →</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. ACTIVE GAME SCREEN -->
+    <section id="screen-game" class="screen">
+      <div class="game-hud glass">
+        <div class="hud-left">
+          <span class="hud-chip" id="hudCategory">Animals</span>
+          <span class="hud-chip secondary" id="hudDifficulty">Easy • 8×8</span>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-metric">
+            <span class="metric-label">TIME</span>
+            <span class="metric-val timer-val" id="hudTimer">03:00</span>
+          </div>
+          <div class="hud-metric">
+            <span class="metric-label">SCORE</span>
+            <span class="metric-val" id="hudScore">0</span>
+          </div>
+          <div class="hud-metric">
+            <span class="metric-label">FOUND</span>
+            <span class="metric-val" id="hudProgress">0/6</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button class="btn btn-hint" id="btnHint" title="Reveal First Letter of an Unfound Word">
+            💡 Hint (<span id="hintCount">3</span>)
+          </button>
+          <button class="btn btn-ghost icon-only" id="btnRestart" title="Restart Puzzle">↻</button>
+          <button class="btn btn-ghost icon-only" id="btnPause" title="Pause Game">⏸</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-track">
+        <div class="progress-fill" id="gameProgressBar" style="width: 0%"></div>
+      </div>
+
+      <!-- Live Selection Preview Banner -->
+      <div class="selection-banner">
+        <span id="liveWordPreview">Drag across letters to select a word</span>
+      </div>
+
+      <div class="game-arena">
+        <div class="board-wrapper glass">
+          <div id="wordGrid" class="word-grid" aria-label="Word Search Grid"></div>
+        </div>
+
+        <aside class="word-bank-panel glass">
+          <div class="bank-header">
+            <h3>Words to Find</h3>
+            <span class="muted-text" id="bankRemainingLabel">6 left</span>
+          </div>
+          <ul id="wordList" class="word-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. PAUSE OVERLAY MODAL -->
+    <div id="modal-pause" class="modal-overlay hidden">
+      <div class="modal-card glass">
+        <div class="modal-icon">⏸️</div>
+        <h2>Game Paused</h2>
+        <p class="muted-text">Take a breather. Your timer is safely frozen.</p>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="btnResume">▶ Resume Game</button>
+          <button class="btn btn-secondary" id="btnPauseRestart">↻ Restart Grid</button>
+          <button class="btn btn-ghost" id="btnQuitToHome">🏠 Quit to Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. VICTORY / TIME-UP OVERLAY MODAL -->
+    <div id="modal-victory" class="modal-overlay hidden">
+      <div class="modal-card victory-card glass">
+        <canvas id="confettiCanvas"></canvas>
+        <div class="modal-icon" id="endModalIcon">🏆</div>
+        <h2 id="endModalTitle">Grid Conquered!</h2>
+        <p class="muted-text" id="endModalSubtitle">Every hidden word discovered!</p>
+
+        <div class="victory-stats">
+          <div class="v-stat">
+            <span>Final Score</span>
+            <strong id="finalScore">0</strong>
+          </div>
+          <div class="v-stat">
+            <span>Time Bonus</span>
+            <strong id="finalTimeBonus">+0</strong>
+          </div>
+          <div class="v-stat">
+            <span>Words Found</span>
+            <strong id="finalWordsRatio">6/6</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="btnPlayNext">▶ Play New Grid</button>
+          <button class="btn btn-secondary" id="btnChangeCategory">📚 Change Category</button>
+          <button class="btn btn-ghost" id="btnVictoryHome">🏠 Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. SETTINGS MODAL -->
+    <div id="modal-settings" class="modal-overlay hidden">
+      <div class="modal-card glass">
+        <div class="card-header">
+          <h2>⚙️ Settings & Visual Themes</h2>
+          <button class="icon-btn" id="btnCloseSettings">✕</button>
+        </div>
+
+        <div class="settings-group">
+          <label class="settings-label">Color Theme</label>
+          <div class="theme-swatches">
+            <button class="swatch-btn active" data-theme-choice="nebula">🌌 Cyber Nebula</button>
+            <button class="swatch-btn" data-theme-choice="emerald">🌲 Emerald Forest</button>
+            <button class="swatch-btn" data-theme-choice="sunset">🌅 Solar Sunset</button>
+            <button class="swatch-btn" data-theme-choice="ocean">🌊 Deep Ocean</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <label class="settings-label">Appearance & Audio</label>
+          <div class="toggle-row">
+            <span>Dark / Light Mode</span>
+            <button class="btn btn-secondary btn-sm" id="btnSettingsMode">Switch Mode</button>
+          </div>
+          <div class="toggle-row">
+            <span>Synthesized Sound Effects</span>
+            <button class="btn btn-secondary btn-sm" id="btnSettingsSound">Sound: ON</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <label class="settings-label">Data Management</label>
+          <button class="btn btn-danger btn-sm" id="btnResetProgress">🗑 Reset Saved Scores & Stats</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
